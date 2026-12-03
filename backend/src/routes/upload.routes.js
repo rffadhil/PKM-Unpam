@@ -6,6 +6,7 @@ import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
 import { requireAuth } from "../middlewares/auth.middleware.js";
+import { query } from "../config/db.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,13 +45,42 @@ const upload = multer({
 
 const router = Router();
 
+// Pastikan tabel uploaded_files tersedia untuk persistensi lintas-deploy
+let uploadTableReady = false;
+async function ensureUploadTable() {
+  if (uploadTableReady) return;
+  await query(`
+    CREATE TABLE IF NOT EXISTS uploaded_files (
+      filename TEXT PRIMARY KEY,
+      mime_type TEXT NOT NULL,
+      data BYTEA NOT NULL,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    )
+  `);
+  uploadTableReady = true;
+}
+
 // POST /api/upload
-router.post("/", requireAuth, upload.single("file"), (req, res) => {
+router.post("/", requireAuth, upload.single("file"), async (req, res, next) => {
   if (!req.file) {
     return res.status(400).json({
       success: false,
       message: "Tidak ada file yang diunggah.",
     });
+  }
+
+  try {
+    await ensureUploadTable();
+    const fileBuffer = fs.readFileSync(req.file.path);
+    await query(
+      `INSERT INTO uploaded_files (filename, mime_type, data)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (filename) DO UPDATE
+       SET mime_type = EXCLUDED.mime_type, data = EXCLUDED.data`,
+      [req.file.filename, req.file.mimetype || "application/octet-stream", fileBuffer]
+    );
+  } catch (err) {
+    return next(err);
   }
 
   const baseUrl = `${req.protocol}://${req.get("host")}`;
