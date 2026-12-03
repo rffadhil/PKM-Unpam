@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Search, FileText, CalendarDays, ArrowRight } from "lucide-react";
 import Icon from "@/components/ui/Icon";
-import { daftarBerita } from "@/services/berita.service";
-import { agendaSekolah } from "@/data/agenda";
+import { daftarBeritaPublik } from "@/services/berita.service";
+import { daftarAgenda } from "@/services/agenda.service";
 
 const halamanPublik = [
   {
@@ -157,33 +157,55 @@ export default function PencarianPage() {
   const kataKunci = params.get("q") || "";
 
   const [berita, setBerita] = useState([]);
+  const [agendaList, setAgendaList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   useEffect(() => {
     let aktif = true;
 
-    async function ambilBerita() {
+    async function ambilDataPencarian() {
       try {
         setLoading(true);
         setError(false);
 
-        const hasil = await daftarBerita();
+        const [hasilBeritaRes, hasilAgendaRes] = await Promise.allSettled([
+          daftarBeritaPublik(),
+          daftarAgenda(),
+        ]);
 
         if (!aktif) return;
 
-        const data = Array.isArray(hasil)
-          ? hasil
-          : Array.isArray(hasil?.data)
-            ? hasil.data
-            : [];
+        if (hasilBeritaRes.status === "fulfilled") {
+          const hasil = hasilBeritaRes.value;
+          const data = Array.isArray(hasil)
+            ? hasil
+            : Array.isArray(hasil?.data)
+              ? hasil.data
+              : [];
+          setBerita(data.map(normalisasiBerita));
+        } else {
+          setBerita([]);
+          setError(true);
+        }
 
-        setBerita(data.map(normalisasiBerita));
+        if (hasilAgendaRes.status === "fulfilled") {
+          const hasilAg = hasilAgendaRes.value;
+          const dataAg = Array.isArray(hasilAg)
+            ? hasilAg
+            : Array.isArray(hasilAg?.data)
+              ? hasilAg.data
+              : [];
+          setAgendaList(dataAg);
+        } else {
+          setAgendaList([]);
+        }
       } catch (err) {
-        console.error("Gagal mengambil berita untuk pencarian:", err);
+        console.error("Gagal mengambil data pencarian:", err);
 
         if (aktif) {
           setBerita([]);
+          setAgendaList([]);
           setError(true);
         }
       } finally {
@@ -191,7 +213,7 @@ export default function PencarianPage() {
       }
     }
 
-    ambilBerita();
+    ambilDataPencarian();
 
     return () => {
       aktif = false;
@@ -222,13 +244,13 @@ export default function PencarianPage() {
 
   const hasilAgenda = useMemo(
     () =>
-      agendaSekolah.filter((item) =>
+      agendaList.filter((item) =>
         cocok(
-          `${item.judul} ${item.kategori} ${item.deskripsi} ${item.lokasi} ${item.waktu} ${item.hari} ${item.bulan}`,
+          `${item.judul} ${item.kategori} ${item.deskripsi} ${item.lokasi} ${item.waktu} ${item.tanggalMulai || item.tanggal_mulai || ""}`,
           kataKunci,
         ),
       ),
-    [kataKunci],
+    [agendaList, kataKunci],
   );
 
   const totalHasil =
@@ -361,7 +383,10 @@ export default function PencarianPage() {
                           item={{
                             ...item,
                             url: `/agenda/${item.id}`,
-                            tanggal: `${item.tanggal} ${item.bulan}`,
+                            tanggal:
+                              item.tanggalMulai ||
+                              item.tanggal_mulai ||
+                              (item.tanggal ? `${item.tanggal} ${item.bulan || ""}`.trim() : ""),
                           }}
                           tipe="Agenda"
                         />

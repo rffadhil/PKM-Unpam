@@ -103,7 +103,7 @@ export const getAktivitasPaginated = async (page = 1, limit = 5) => {
     items,
     total,
     halaman: page,
-    jumlahHalaman: Math.ceil(total / limit),
+    jumlahHalaman: Math.max(1, Math.ceil(total / limit)),
   };
 };
 

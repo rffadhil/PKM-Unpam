@@ -150,80 +150,86 @@ export default function AgendaMendatang() {
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {daftarAgenda.map((agenda) => (
-            <div
-              key={agenda.id}
-              role="button"
-              tabIndex={0}
-              onClick={() => setAgendaTerpilih(agenda)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setAgendaTerpilih(agenda);
-                }
-              }}
-              className="am-agenda-card flex h-full flex-col justify-between p-5"
-            >
-              <div className="flex items-start gap-3.5">
-                <div
-                  style={{
-                    background:
-                      "linear-gradient(155deg, #022300 0%, #063b00 60%, #2f6b19 100%)",
-                    border: "1.5px solid rgba(226, 235, 36, 0.55)",
-                    boxShadow: "0 6px 14px rgba(2, 35, 0, 0.16)",
-                  }}
-                  className="flex h-[58px] w-[54px] shrink-0 flex-col items-center justify-center rounded-xl text-white"
-                >
-                  <span
-                    style={{ color: "#e2eb24" }}
-                    className="text-[10px] font-bold uppercase tracking-wider leading-none"
-                  >
-                    {agenda.bulan}
-                  </span>
-                  <span className="mt-1 text-xl font-bold leading-none text-white">
-                    {agenda.tanggal}
-                  </span>
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <span
-                    style={{
-                      background: "#dcf5d4",
-                      color: "#063b00",
-                      border: "1px solid rgba(47, 107, 25, 0.24)",
-                    }}
-                    className="inline-block rounded-full px-2.5 py-0.5 font-sans text-[11px] font-bold"
-                  >
-                    {agenda.kategori}
-                  </span>
-
-                  <h3
-                    style={{ color: "#022300" }}
-                    className="mt-2 text-base font-bold leading-snug"
-                  >
-                    {agenda.judul}
-                  </h3>
-                </div>
-              </div>
-
+        {daftarAgenda.length === 0 ? (
+          <div className="mt-6 rounded-xl border border-dashed border-[#2f6b19]/25 bg-[#f8fbf7] px-5 py-10 text-center font-sans text-sm text-[#5c6d63]">
+            Belum ada agenda kegiatan terdekat yang terjadwal.
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {daftarAgenda.map((agenda) => (
               <div
-                style={{ borderColor: "rgba(47, 107, 25, 0.14)" }}
-                className="mt-4 space-y-1.5 border-t pt-3.5 font-sans text-xs text-[#4b5e50]"
+                key={agenda.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setAgendaTerpilih(agenda)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setAgendaTerpilih(agenda);
+                  }
+                }}
+                className="am-agenda-card flex h-full flex-col justify-between p-5"
               >
-                <p className="flex items-center gap-2">
-                  <Clock size={14} className="shrink-0 text-[#2f6b19]" />
-                  <span>{agenda.waktu}</span>
-                </p>
+                <div className="flex items-start gap-3.5">
+                  <div
+                    style={{
+                      background:
+                        "linear-gradient(155deg, #022300 0%, #063b00 60%, #2f6b19 100%)",
+                      border: "1.5px solid rgba(226, 235, 36, 0.55)",
+                      boxShadow: "0 6px 14px rgba(2, 35, 0, 0.16)",
+                    }}
+                    className="flex h-[58px] w-[54px] shrink-0 flex-col items-center justify-center rounded-xl text-white"
+                  >
+                    <span
+                      style={{ color: "#e2eb24" }}
+                      className="text-[10px] font-bold uppercase tracking-wider leading-none"
+                    >
+                      {agenda.bulan}
+                    </span>
+                    <span className="mt-1 text-xl font-bold leading-none text-white">
+                      {agenda.tanggal}
+                    </span>
+                  </div>
 
-                <p className="flex items-center gap-2">
-                  <MapPin size={14} className="shrink-0 text-[#2f6b19]" />
-                  <span className="truncate">{agenda.lokasi}</span>
-                </p>
+                  <div className="min-w-0 flex-1">
+                    <span
+                      style={{
+                        background: "#dcf5d4",
+                        color: "#063b00",
+                        border: "1px solid rgba(47, 107, 25, 0.24)",
+                      }}
+                      className="inline-block rounded-full px-2.5 py-0.5 font-sans text-[11px] font-bold"
+                    >
+                      {agenda.kategori}
+                    </span>
+
+                    <h3
+                      style={{ color: "#022300" }}
+                      className="mt-2 text-base font-bold leading-snug"
+                    >
+                      {agenda.judul}
+                    </h3>
+                  </div>
+                </div>
+
+                <div
+                  style={{ borderColor: "rgba(47, 107, 25, 0.14)" }}
+                  className="mt-4 space-y-1.5 border-t pt-3.5 font-sans text-xs text-[#4b5e50]"
+                >
+                  <p className="flex items-center gap-2">
+                    <Clock size={14} className="shrink-0 text-[#2f6b19]" />
+                    <span>{agenda.waktu}</span>
+                  </p>
+
+                  <p className="flex items-center gap-2">
+                    <MapPin size={14} className="shrink-0 text-[#2f6b19]" />
+                    <span className="truncate">{agenda.lokasi}</span>
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {agendaTerpilih && (
