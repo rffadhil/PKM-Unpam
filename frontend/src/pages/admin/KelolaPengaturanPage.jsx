@@ -92,8 +92,8 @@ export default function KelolaPengaturanPage() {
           const sayaDiDb = res.admin.find(
             (a) =>
               String(a.id) === String(profilAktif.id) ||
-              (profilAktif.email &&
-                a.email?.toLowerCase() === profilAktif.email.toLowerCase()),
+              (profilAktif?.email &&
+                a.email?.toLowerCase() === profilAktif.email?.toLowerCase()),
           );
           if (sayaDiDb) {
             updateActiveAdminStorage({
