@@ -15,7 +15,7 @@ function KumpulanBerita({
   const jumlahPerHalaman = 10;
 
   const totalHalaman = Math.max(
-    5,
+    1,
     Math.ceil(berita.length / jumlahPerHalaman)
   );
 
