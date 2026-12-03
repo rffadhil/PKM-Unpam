@@ -57,6 +57,18 @@ function KumpulanBerita({
         fontWeight: 400,
       }}
     >
+      <style>{`
+        @media (max-width: 900px) {
+          .kb-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          }
+        }
+        @media (max-width: 600px) {
+          .kb-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+          }
+        }
+      `}</style>
       <div
         style={{
           display: "flex",
@@ -99,6 +111,7 @@ function KumpulanBerita({
 
       {berita.length > 0 ? (
         <div
+          className="kb-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
