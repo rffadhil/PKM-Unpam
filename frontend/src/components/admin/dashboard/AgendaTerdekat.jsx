@@ -29,7 +29,7 @@ export default function AgendaTerdekat({ items = [] }) {
       <div className="flex items-center justify-between gap-3 border-b border-border-muted pb-4">
         <h2 className="flex items-center gap-2.5 text-title-md font-bold text-primary-container">
           <Icon name="event" className="text-[24px] text-secondary" />
-          Agenda Kampus Terdekat
+          Agenda Sekolah Terdekat
         </h2>
         <span className="shrink-0 rounded-full bg-secondary-container/50 px-3 py-1 text-[12px] font-bold text-secondary-dark">
           {items.length} Acara
