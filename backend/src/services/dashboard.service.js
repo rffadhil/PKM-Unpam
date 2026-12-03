@@ -103,7 +103,7 @@ export const getAktivitasPaginated = async (page = 1, limit = 5) => {
     items,
     total,
     halaman: page,
-    jumlahHalaman: Math.ceil(total / limit),
+    jumlahHalaman: Math.max(1, Math.ceil(total / limit)),
   };
 };
 
@@ -184,7 +184,7 @@ const mapRowToAktivitas = (row) => {
 };
 
 export const getDashboardData = async () => {
-  // 1. Ambil 3 Agenda Kampus Terdekat (sesuai struktur dashboardOverview.js)
+  // 1. Ambil Agenda Kampus Terdekat (mendukung paginasi di Overview)
   const agendaResult = await query(`
     SELECT id, judul, tanggal_mulai, waktu, lokasi
     FROM agenda
@@ -192,7 +192,7 @@ export const getDashboardData = async () => {
     ORDER BY
       CASE WHEN tanggal_mulai >= CURRENT_DATE THEN 0 ELSE 1 END,
       ABS(tanggal_mulai - CURRENT_DATE) ASC
-    LIMIT 3
+    LIMIT 30
   `);
 
   const agenda = agendaResult.rows.map((row) => {

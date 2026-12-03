@@ -234,6 +234,7 @@ export default function PublicLayout() {
         background: "#ffffff",
         margin: 0,
         padding: 0,
+        overflowX: "clip",
       }}
     >
       <Navbar portal={portal} onBukaModalPpdb={() => setModalPpdbOpen(true)} />

@@ -45,11 +45,13 @@ export default function DashboardPage() {
         tanggal={hariIni}
       />
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+        <div className="flex flex-col lg:col-span-2">
           <AktivitasTerkini items={overview.aktivitas} />
         </div>
-        <AgendaTerdekat items={overview.agenda} />
+        <div className="flex flex-col">
+          <AgendaTerdekat items={overview.agenda} />
+        </div>
       </div>
     </div>
   );

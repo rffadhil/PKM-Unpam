@@ -6,6 +6,163 @@ import { Award, BookOpen, Users } from "lucide-react";
 
 const fontFamily = '"Times New Roman", Times, serif';
 
+const gayaResponsif = `
+  .pp-wrap-teks {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 900px) {
+    .pp-hero-grid,
+    .pp-sejarah-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 32px !important;
+    }
+
+    .pp-hero-card {
+      height: 260px !important;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pp-hero {
+      padding: 36px 16px 32px !important;
+    }
+
+    .pp-hero-grid {
+      gap: 24px !important;
+    }
+
+    .pp-hero-badges {
+      margin-bottom: 16px !important;
+    }
+
+    .pp-hero-badge {
+      font-size: 10px !important;
+      padding: 5px 12px !important;
+      max-width: 100%;
+      line-height: 1.35;
+    }
+
+    .pp-hero-h1 {
+      font-size: 27px !important;
+      line-height: 1.2 !important;
+      letter-spacing: -0.4px !important;
+    }
+
+    .pp-hero-desc {
+      margin-top: 16px !important;
+      font-size: 14.5px !important;
+      line-height: 1.65 !important;
+    }
+
+    .pp-hero-card {
+      height: 220px !important;
+    }
+
+    .pp-sejarah {
+      padding: 44px 16px !important;
+    }
+
+    .pp-sejarah-grid {
+      gap: 26px !important;
+    }
+
+    .pp-sejarah-foto {
+      height: 210px !important;
+    }
+
+    .pp-sejarah-card-body {
+      padding: 18px 16px !important;
+    }
+
+    .pp-sejarah-h2 {
+      font-size: 24px !important;
+      line-height: 1.28 !important;
+    }
+
+    .pp-sejarah-p {
+      font-size: 14px !important;
+      line-height: 1.7 !important;
+      margin-top: 12px !important;
+    }
+
+    .pp-ekskul {
+      padding: 44px 16px 52px !important;
+    }
+
+    .pp-ekskul-inner {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    .pp-ekskul-head {
+      padding-bottom: 18px !important;
+      margin-bottom: 24px !important;
+    }
+
+    .pp-ekskul-h2 {
+      font-size: 24px !important;
+      line-height: 1.25 !important;
+    }
+
+    .pp-ekskul-grid {
+      gap: 16px !important;
+    }
+
+    .pp-ekskul-foto {
+      height: 190px !important;
+    }
+
+    .pp-ekskul-body {
+      padding: 16px !important;
+    }
+
+    .pp-ppdb {
+      padding: 8px 16px 48px !important;
+    }
+
+    .pp-ppdb-inner {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 22px !important;
+      padding: 28px 20px !important;
+      border-radius: 16px !important;
+    }
+
+    .pp-ppdb-h2 {
+      font-size: 24px !important;
+      line-height: 1.22 !important;
+    }
+
+    .pp-ppdb-btn {
+      width: 100% !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .pp-hero-h1 {
+      font-size: 24px !important;
+    }
+
+    .pp-hero-card {
+      height: 195px !important;
+    }
+
+    .pp-sejarah-foto {
+      height: 185px !important;
+    }
+
+    .pp-sejarah-h2,
+    .pp-ekskul-h2,
+    .pp-ppdb-h2 {
+      font-size: 22px !important;
+    }
+  }
+`;
+
 const greenLabelStyle = {
   display: "flex",
   alignItems: "center",
@@ -19,11 +176,12 @@ const greenLabelStyle = {
 };
 
 // Efek hover kartu.
-function Lift({ children, style = {} }) {
+function Lift({ children, style = {}, className = "" }) {
   const [hovered, setHovered] = useState(false);
 
   return (
     <div
+      className={className}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -54,6 +212,7 @@ function ExtracurricularCard({ item }) {
     >
       {/* FOTO */}
       <div
+        className="pp-ekskul-foto"
         style={{
           width: "100%",
           height: "210px",
@@ -93,6 +252,7 @@ function ExtracurricularCard({ item }) {
 
       {/* NAMA DAN PEMBINA */}
       <div
+        className="pp-ekskul-body pp-wrap-teks"
         style={{
           padding: "20px",
           textAlign: "center",
@@ -256,17 +416,24 @@ export default function ProfilPage() {
         fontFamily,
         margin: 0,
         padding: 0,
+        overflowX: "clip",
+        boxSizing: "border-box",
       }}
     >
+      <style>{gayaResponsif}</style>
+
       {/* ================= HERO (Latar Putih Bersih) ================= */}
       <section
+        className="pp-hero"
         style={{
           background: "#f8fafc",
           borderBottom: "1px solid rgba(47, 107, 25, 0.15)",
           padding: "50px 3% 45px",
+          boxSizing: "border-box",
         }}
       >
         <div
+          className="pp-hero-grid"
           style={{
             maxWidth: "1200px",
             margin: "0 auto",
@@ -278,8 +445,9 @@ export default function ProfilPage() {
             alignItems: "center",
           }}
         >
-          <div>
+          <div className="pp-wrap-teks">
             <div
+              className="pp-hero-badges"
               style={{
                 display: "flex",
                 flexWrap: "wrap",
@@ -288,6 +456,7 @@ export default function ProfilPage() {
               }}
             >
               <span
+                className="pp-hero-badge"
                 style={{
                   background: "#022300",
                   color: "#ffffff",
@@ -302,13 +471,14 @@ export default function ProfilPage() {
                   boxShadow: "0 2px 6px rgba(2, 35, 0, 0.15)",
                 }}
               >
-                <Award size={13} strokeWidth={2.5} className="text-[#E1E100]" />
+                <Award size={13} strokeWidth={2.5} className="text-[#E1E100]" style={{ flexShrink: 0 }} />
                 AKREDITASI{" "}
                 {String(portal?.akreditasi || "A (UNGGUL)").toUpperCase()}
               </span>
             </div>
 
             <h1
+              className="pp-hero-h1"
               style={{
                 margin: 0,
                 color: "#022300",
@@ -323,6 +493,7 @@ export default function ProfilPage() {
             </h1>
 
             <p
+              className="pp-hero-desc"
               style={{
                 maxWidth: "750px",
                 margin: "24px 0 0",
@@ -339,6 +510,7 @@ export default function ProfilPage() {
 
           {gambarHero && (
             <Lift
+              className="pp-hero-card"
               style={{
                 height: "300px",
                 borderRadius: "16px",
@@ -385,14 +557,17 @@ export default function ProfilPage() {
 
       {/* ================= SEJARAH (Blok section memanjang penuh latar hijau tua) ================= */}
       <section
+        className="pp-sejarah"
         style={{
           background: "#063b00",
           color: "#ffffff",
           padding: "70px 3%",
           borderBottom: "4px solid #E1E100",
+          boxSizing: "border-box",
         }}
       >
         <div
+          className="pp-sejarah-grid"
           style={{
             maxWidth: "1200px",
             margin: "0 auto",
@@ -402,7 +577,7 @@ export default function ProfilPage() {
             alignItems: "center",
           }}
         >
-          <div>
+          <div className="pp-wrap-teks">
             <Lift
               style={{
                 border: "1px solid rgba(225, 225, 0, 0.25)",
@@ -414,6 +589,7 @@ export default function ProfilPage() {
             >
               {gambarSejarah && (
                 <div
+                  className="pp-sejarah-foto"
                   style={{
                     height: "280px",
                     overflow: "hidden",
@@ -432,7 +608,7 @@ export default function ProfilPage() {
                 </div>
               )}
 
-              <div style={{ padding: "24px 20px" }}>
+              <div className="pp-sejarah-card-body" style={{ padding: "24px 20px" }}>
                 <div
                   style={{
                     color: "#E1E100",
@@ -475,7 +651,7 @@ export default function ProfilPage() {
             </Lift>
           </div>
 
-          <div>
+          <div className="pp-wrap-teks">
             <div
               style={{
                 display: "flex",
@@ -488,11 +664,12 @@ export default function ProfilPage() {
                 marginBottom: "16px",
               }}
             >
-              <BookOpen size={17} />
+              <BookOpen size={17} style={{ flexShrink: 0 }} />
               KILAS SEJARAH &amp; TRANSFORMASI
             </div>
 
             <h2
+              className="pp-sejarah-h2"
               style={{
                 margin: 0,
                 color: "#ffffff",
@@ -511,6 +688,7 @@ export default function ProfilPage() {
             </div>
 
             <p
+              className="pp-sejarah-p"
               style={{
                 color: "rgba(255, 255, 255, 0.85)",
                 fontFamily,
@@ -524,6 +702,7 @@ export default function ProfilPage() {
             </p>
 
             <p
+              className="pp-sejarah-p"
               style={{
                 color: "rgba(255, 255, 255, 0.85)",
                 fontFamily,
@@ -537,6 +716,7 @@ export default function ProfilPage() {
             </p>
 
             <p
+              className="pp-sejarah-p"
               style={{
                 color: "rgba(255, 255, 255, 0.85)",
                 fontFamily,
@@ -555,20 +735,23 @@ export default function ProfilPage() {
       {/* ================= EKSTRAKURIKULER ================= */}
       <section
         id="ekskul"
+        className="pp-ekskul"
         style={{
           padding: "60px 3% 75px",
           background: "#ffffff",
           scrollMarginTop: "90px",
+          boxSizing: "border-box",
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="pb-6 mb-8 border-b-2 border-secondary/20 text-center">
+        <div className="pp-ekskul-inner max-w-7xl mx-auto px-4 lg:px-8">
+          <div className="pp-ekskul-head pb-6 mb-8 border-b-2 border-secondary/20 text-center">
             <div style={greenLabelStyle} className="justify-center">
-              <Award size={16} />
+              <Award size={16} style={{ flexShrink: 0 }} />
               BAKAT, MINAT &amp; KARAKTER
             </div>
 
             <h2
+              className="pp-ekskul-h2"
               style={{
                 margin: 0,
                 color: "#022300",
@@ -615,6 +798,7 @@ export default function ProfilPage() {
             </p>
           ) : daftarEkskul.length > 0 ? (
             <div
+              className="pp-ekskul-grid"
               style={{
                 display: "grid",
                 gridTemplateColumns:
@@ -645,12 +829,15 @@ export default function ProfilPage() {
 
       {/* ================= PPDB ================= */}
       <section
+        className="pp-ppdb"
         style={{
           background: "#ffffff",
           padding: "48px 3% 60px",
+          boxSizing: "border-box",
         }}
       >
         <div
+          className="pp-ppdb-inner"
           style={{
             maxWidth: "1200px",
             margin: "0 auto",
@@ -665,9 +852,10 @@ export default function ProfilPage() {
             padding: "40px 44px",
             boxShadow: "0 14px 28px rgba(2, 35, 0, 0.14)",
             flexWrap: "wrap",
+            boxSizing: "border-box",
           }}
         >
-          <div style={{ maxWidth: "700px" }}>
+          <div className="pp-wrap-teks" style={{ maxWidth: "700px" }}>
             <span
               style={{
                 display: "inline-block",
@@ -686,6 +874,7 @@ export default function ProfilPage() {
             </span>
 
             <h2
+              className="pp-ppdb-h2"
               style={{
                 margin: "14px 0 10px",
                 color: "#ffffff",
@@ -718,6 +907,7 @@ export default function ProfilPage() {
           {isPpdbAktif ? (
             <Link
               to="/ppdb"
+              className="pp-ppdb-btn"
               style={{
                 flexShrink: 0,
                 background: "#e2eb24",
@@ -740,6 +930,7 @@ export default function ProfilPage() {
           ) : (
             <button
               type="button"
+              className="pp-ppdb-btn"
               onClick={() => {
                 if (bukaModalPpdb) {
                   bukaModalPpdb();

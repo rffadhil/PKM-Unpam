@@ -57,6 +57,13 @@ export default function Footer({ portal: portalProp = mockPengaturan }) {
   const telepon = portal?.telepon || portal?.telepon_ptsp || "(021) 781-9920";
   const email =
     portal?.email || portal?.email_resmi || "sekretariat@smaharapanjaya.sch.id";
+  const petaMentah = String(portal?.peta || "").trim();
+  const tautanPeta =
+    petaMentah && !/^(javascript|data|vbscript):/i.test(petaMentah)
+      ? /^https?:\/\//i.test(petaMentah)
+        ? petaMentah
+        : `https://${petaMentah}`
+      : `https://maps.google.com/?q=${encodeURIComponent(alamatTampil)}`;
 
   return (
     <footer
@@ -157,9 +164,9 @@ export default function Footer({ portal: portalProp = mockPengaturan }) {
           </p>
 
           <a
-            href={`https://maps.google.com/?q=${encodeURIComponent(alamatTampil)}`}
+            href={tautanPeta}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             style={{
               ...footerLinkStyle,
               display: "flex",

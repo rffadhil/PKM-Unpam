@@ -439,6 +439,7 @@ export default function GuruPage() {
         ...latarPutihBertekstur,
         fontFamily: '"Times New Roman", serif',
         color: "#123b16",
+        overflowX: "clip",
       }}
     >
       <style>{gayaResponsif}</style>

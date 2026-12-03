@@ -233,6 +233,7 @@ export default function VisiMisiPage() {
         color: "#173c19",
         margin: 0,
         padding: 0,
+        overflowX: "clip",
       }}
     >
       <style>{gayaResponsif}</style>

@@ -214,12 +214,53 @@ export default function KontakPage() {
   const alamatKampus = pengaturan.alamat || "";
   const jamSenKam = pengaturan.jamSenKam || "";
   const jamJumat = pengaturan.jamJumat || "";
-  const tautanPeta = pengaturan.peta || "";
+  const petaMentah = String(pengaturan.peta || "").trim();
 
-  // URL peta berdasarkan alamat dari CMS
-  const petaEmbed = alamatKampus
-    ? `https://maps.google.com/maps?q=${encodeURIComponent(alamatKampus)}&output=embed`
-    : "";
+  const normalisasiUrlPeta = (raw) => {
+    const teks = String(raw || "").trim();
+    if (!teks || /^(javascript|data|vbscript):/i.test(teks)) return "";
+    return /^https?:\/\//i.test(teks) ? teks : `https://${teks}`;
+  };
+
+  const buatEmbedPeta = (urlPeta, alamat) => {
+    const url = normalisasiUrlPeta(urlPeta);
+    if (url) {
+      if (/[?&]output=embed\b/i.test(url) || /\/maps\/embed\b/i.test(url)) {
+        return url;
+      }
+      const matchKoordinat = url.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+      if (matchKoordinat) {
+        return `https://www.google.com/maps?q=${matchKoordinat[1]},${matchKoordinat[2]}&z=16&output=embed`;
+      }
+      try {
+        const parsed = new URL(url);
+        const query = parsed.searchParams.get("q") || parsed.searchParams.get("query");
+        if (query) {
+          return `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
+        }
+      } catch {
+        // Abaikan jika URL tidak dapat di-parse, gunakan fallback di bawah
+      }
+    }
+    if (alamat || url || site?.mapsUrl) {
+      return "https://www.google.com/maps?q=-6.1538,106.7328&z=16&output=embed";
+    }
+    return "";
+  };
+
+  const mapsFallback =
+    site?.mapsUrl ||
+    "https://maps.google.com/?q=Jl.+Daan+Mogot+KM+13,+Cengkareng,+Jakarta+Barat";
+
+  const tautanPeta =
+    normalisasiUrlPeta(petaMentah) ||
+    (alamatKampus
+      ? site?.mapsUrl ||
+        `https://maps.google.com/?q=${encodeURIComponent(alamatKampus)}`
+      : mapsFallback);
+
+  // URL embed peta berdasarkan pengaturan CMS atau lokasi default sekolah
+  const petaEmbed = buatEmbedPeta(petaMentah, alamatKampus);
 
   // Format nomor telepon untuk tautan panggilan
   const teleponBersih = String(nomorTelepon).replace(/\D/g, "");
@@ -372,10 +413,6 @@ export default function KontakPage() {
 
   const inputClass =
     "mt-1.5 w-full rounded-xl border border-[#2f6b19]/25 bg-white px-3.5 py-2.5 text-sm text-[#022300] outline-none transition placeholder:text-slate-400 focus:border-[#2f6b19] focus:ring-2 focus:ring-[#2f6b19]/15";
-
-  const mapsLink =
-    site?.mapsUrl ||
-    "https://maps.google.com/?q=Jl.+Daan+Mogot+KM+13,+Cengkareng,+Jakarta+Barat";
 
   return (
     <div
@@ -873,7 +910,7 @@ export default function KontakPage() {
                 {petaEmbed ? (
                   <iframe
                     title="Lokasi SMA Harapan Jaya"
-                    src="https://www.google.com/maps?q=-6.1538,106.7328&z=16&output=embed"
+                    src={petaEmbed}
                     className="h-60 w-full border-0"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -904,7 +941,7 @@ export default function KontakPage() {
                   <a
                     href={tautanPeta}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     style={{
                       background: "#063b00",
                       color: "#e2eb24",
