@@ -1,1 +1,1 @@
-{ "compilerOptions": { "ignoreDeprecations": "6.0", "paths": { "@/*": ["./src/*"] } } }
+{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } } }
