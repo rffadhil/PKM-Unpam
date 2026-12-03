@@ -9,6 +9,7 @@ import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
 import fs from "fs";
+import { query } from "./config/db.js";
 
 import authRoutes from "./routes/auth.routes.js";
 import stafRoutes from "./routes/staf.routes.js";
@@ -85,18 +86,53 @@ const placeholderSvg = Buffer.from(
 app.use("/uploads", express.static(uploadsBackend));
 app.use("/uploads", express.static(uploadsRoot));
 
-// Fallback untuk file upload gambar yang tidak ada di disk (mencegah 404 pada tag <img>)
-app.use("/uploads", (req, res, next) => {
-  if (/\.(jpe?g|png|webp|gif|svg)$/i.test(req.path)) {
+// Helper untuk mengambil file dari PostgreSQL jika terhapus dari disk saat redeploy
+async function serveFromDbOrPlaceholder(fileName, res) {
+  const safeName = path.basename(fileName || "");
+  if (safeName) {
+    try {
+      const result = await query(
+        "SELECT mime_type, data FROM uploaded_files WHERE filename = $1 LIMIT 1",
+        [safeName]
+      );
+      if (result.rows.length > 0) {
+        const { mime_type, data } = result.rows[0];
+        // Cache kembali ke disk secara best-effort agar request berikutnya cepat
+        try {
+          if (!fs.existsSync(uploadsBackend)) {
+            fs.mkdirSync(uploadsBackend, { recursive: true });
+          }
+          fs.writeFileSync(path.join(uploadsBackend, safeName), data);
+        } catch {
+          // Abaikan error tulis disk
+        }
+        res.setHeader("Content-Type", mime_type || "application/octet-stream");
+        res.setHeader("Cache-Control", "public, max-age=86400");
+        return res.status(200).send(data);
+      }
+    } catch {
+      // Abaikan jika tabel belum dibuat atau DB error, lanjut ke placeholder
+    }
+  }
+
+  if (/\.(jpe?g|png|webp|gif|svg)$/i.test(safeName)) {
     res.setHeader("Content-Type", "image/svg+xml");
     res.setHeader("Cache-Control", "public, max-age=3600");
     return res.status(200).send(placeholderSvg);
   }
+  return null;
+}
+
+// Fallback untuk file upload gambar yang tidak ada di disk (ambil dari DB atau placeholder SVG)
+app.use("/uploads", async (req, res, next) => {
+  const fileName = req.path.replace(/^\/+/, "");
+  const handled = await serveFromDbOrPlaceholder(fileName, res);
+  if (handled) return handled;
   next();
 });
 
 // Penanganan gambar yang di-request langsung tanpa prefix /uploads/ (misal: /1795345299470-709424038.jpg)
-app.get(/^\/(\d{10,}-[\w-]+\.(jpe?g|png|webp|gif|svg))$/i, (req, res) => {
+app.get(/^\/(\d{10,}-[\w-]+\.(jpe?g|png|webp|gif|svg))$/i, async (req, res) => {
   const fileName = req.params[0];
   const file1 = path.join(uploadsBackend, fileName);
   const file2 = path.join(uploadsRoot, fileName);
@@ -104,9 +140,7 @@ app.get(/^\/(\d{10,}-[\w-]+\.(jpe?g|png|webp|gif|svg))$/i, (req, res) => {
   if (fs.existsSync(file1)) return res.sendFile(file1);
   if (fs.existsSync(file2)) return res.sendFile(file2);
 
-  res.setHeader("Content-Type", "image/svg+xml");
-  res.setHeader("Cache-Control", "public, max-age=3600");
-  return res.status(200).send(placeholderSvg);
+  return serveFromDbOrPlaceholder(fileName, res);
 });
 
 // 5. Route tes kesehatan server
