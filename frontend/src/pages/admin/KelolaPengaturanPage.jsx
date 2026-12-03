@@ -283,7 +283,7 @@ export default function KelolaPengaturanPage() {
       {adalahSuper && bagian.includes("akses") && (
         <AdminAksesPanel
           daftar={admin}
-          idSaya={akunSaya.id}
+          idSaya={akunSaya?.id ?? profilAktif?.id ?? null}
           onTambah={() => {
             setGalatAdmin("");
             setModalAdmin({ item: null });
@@ -311,7 +311,7 @@ export default function KelolaPengaturanPage() {
       {adalahSuper && modalAdmin && (
         <AdminFormModal
           admin={modalAdmin.item}
-          saya={String(modalAdmin.item?.id) === String(akunSaya.id)}
+          saya={String(modalAdmin.item?.id) === String(akunSaya?.id ?? profilAktif?.id ?? "")}
           galat={galatAdmin}
           onSimpan={simpanAdmin}
           onTutup={() => setModalAdmin(null)}
