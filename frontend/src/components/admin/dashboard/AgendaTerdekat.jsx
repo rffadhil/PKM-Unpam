@@ -1,10 +1,26 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '@/components/ui/Icon'
+import Paginasi from '@/components/ui/Paginasi'
 import { bulanSingkat, hariDuaDigit } from '@/utils/overview'
+
+const PER_HALAMAN = 3
 
 // Agenda terdekat + tautan ke halaman Agenda. Bentuk `items`: lihat mocks/dashboardOverview.js
 // (tanggal berformat ISO YYYY-MM-DD). Agenda pertama = yang paling dekat, label bulannya hijau muda.
 export default function AgendaTerdekat({ items = [] }) {
+  const [halaman, setHalaman] = useState(1)
+  const jumlahHalaman = Math.max(1, Math.ceil(items.length / PER_HALAMAN))
+
+  useEffect(() => {
+    if (halaman > jumlahHalaman) {
+      setHalaman(jumlahHalaman)
+    }
+  }, [halaman, jumlahHalaman])
+
+  const awal = (halaman - 1) * PER_HALAMAN
+  const itemsTampil = items.slice(awal, awal + PER_HALAMAN)
+
   return (
     <section
       aria-label="Agenda kampus terdekat"
@@ -27,10 +43,10 @@ export default function AgendaTerdekat({ items = [] }) {
           </div>
         ) : (
           <ul className="mt-4 space-y-3">
-            {items.map((a, i) => (
+            {itemsTampil.map((a, i) => (
               <li key={a.id} className="flex gap-3 rounded-xl border border-border-muted bg-surface-light p-3">
                 <div aria-hidden="true" className="flex h-[58px] w-12 shrink-0 flex-col overflow-hidden rounded-lg text-center">
-                  <span className={`py-0.5 text-[10px] font-bold ${i === 0 ? 'bg-tertiary-fixed-dim text-primary' : 'bg-secondary text-white'}`}>
+                  <span className={`py-0.5 text-[10px] font-bold ${halaman === 1 && i === 0 ? 'bg-tertiary-fixed-dim text-primary' : 'bg-secondary text-white'}`}>
                     {bulanSingkat(a.tanggal)}
                   </span>
                   <span className="flex flex-1 items-center justify-center bg-primary-container text-title-md font-bold text-surface-white">
@@ -49,6 +65,17 @@ export default function AgendaTerdekat({ items = [] }) {
           </ul>
         )}
       </div>
+
+      {jumlahHalaman > 1 && (
+        <div className="mt-4 flex justify-center">
+          <Paginasi
+            halaman={halaman}
+            jumlahHalaman={jumlahHalaman}
+            onHalaman={setHalaman}
+            label="Halaman agenda terdekat"
+          />
+        </div>
+      )}
 
       <div className="mt-auto border-t border-border-muted pt-4">
         <Link
