@@ -66,7 +66,13 @@ export default function KelolaPengaturanPage() {
     admin.find((a) => String(a.id) === String(profilAktif.id)) ??
     admin.find((a) => a.role === peran) ??
     admin[0] ??
-    mockAdmin[0];
+    mockAdmin[0] ?? {
+      id: profilAktif.id ?? null,
+      nama: profilAktif.nama || "Administrator",
+      foto: profilAktif.foto || "",
+      role: peran,
+      aktif: true,
+    };
 
   const sesi = {
     ...infoSesiServer,
