@@ -1,6 +1,7 @@
 /** @format */
 
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import Icon from "@/components/ui/Icon";
 import { site } from "@/config/site";
 import { kirimPesanPublik } from "@/services/pesan.service";
@@ -155,6 +156,16 @@ function PanelTitle({ ikon, children }) {
 }
 
 export default function KontakPage() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash === "#formulir-pesan") {
+      const el = document.getElementById("formulir-pesan");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }, [hash]);
   // State formulir kontak
   const [form, setForm] = useState({
     nama: "",
@@ -551,7 +562,11 @@ export default function KontakPage() {
         </section>
 
         {/* 3. Formulir pesan dan informasi sekolah (disamaratakan tinggi & bingkainya) */}
-        <section className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+        <section
+          id="formulir-pesan"
+          style={{ scrollMarginTop: "96px" }}
+          className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12"
+        >
           {/* Formulir kontak */}
           <div className="kp-panel-seragam flex h-full flex-col p-5 sm:p-7 lg:col-span-7">
             <div

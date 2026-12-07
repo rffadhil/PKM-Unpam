@@ -250,8 +250,7 @@ export default function Footer({ portal: portalProp = mockPengaturan }) {
         <span>© 2026 {namaSekolah}. Hak Cipta Dilindungi.</span>
 
         <Link
-          to="/kontak"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          to="/kontak#formulir-pesan"
           style={{
             color: "#e2eb24",
             textDecoration: "none",
