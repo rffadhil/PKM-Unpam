@@ -8,7 +8,9 @@ const gayaVisualModalAgenda = `
   [role="dialog"],
   [aria-modal="true"] {
     position: relative !important;
-    overflow: hidden !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    max-height: 90vh !important;
     background: #ffffff !important;
     border: 1px solid rgba(47, 107, 25, 0.24) !important;
     border-radius: 18px !important;

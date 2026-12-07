@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import Icon from '@/components/ui/Icon'
 
 // Cangkang modal umum: overlay, judul, tombol tutup, tutup dengan Esc / klik latar.
@@ -10,9 +11,9 @@ export default function ModalDialog({ judul, onTutup, children, footer, lebar = 
     return () => document.removeEventListener('keydown', tekan)
   }, [onTutup])
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-primary/50 p-4"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-primary/50 p-4"
       onMouseDown={(e) => e.target === e.currentTarget && onTutup()}
     >
       <div
@@ -35,6 +36,7 @@ export default function ModalDialog({ judul, onTutup, children, footer, lebar = 
         <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
         {footer && <footer className="flex flex-wrap justify-end gap-3 border-t border-border-muted bg-surface-light/60 px-6 py-4">{footer}</footer>}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
