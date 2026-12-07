@@ -152,10 +152,22 @@ export const getGaleriById = async (id) => {
   };
 };
 
+let tanggalColumnChecked = false;
+async function ensureTanggalColumn() {
+  if (tanggalColumnChecked) return;
+  try {
+    await query("ALTER TABLE galeri ADD COLUMN IF NOT EXISTS tanggal DATE");
+  } catch {
+    // Abaikan jika tidak punya izin ALTER atau kolom sudah ada
+  }
+  tanggalColumnChecked = true;
+}
+
 // ==========================================
 // POST: MEMBUAT ALBUM BARU
 // ==========================================
 export const createGaleri = async (data, userId) => {
+  await ensureTanggalColumn();
   const insertResult = await query(
     `INSERT INTO galeri (
       judul_foto,
@@ -165,12 +177,13 @@ export const createGaleri = async (data, userId) => {
       jumlah_foto,
       pengunggah,
       status,
+      tanggal,
       created_by,
       created_at,
       updated_at
     )
     VALUES (
-      $1, $2, $3, $4, $5, $6, $7, $8, NOW(), NOW()
+      $1, $2, $3, $4, $5, $6, $7, $8, $9, NOW(), NOW()
     )
     RETURNING id`,
     [
@@ -181,6 +194,7 @@ export const createGaleri = async (data, userId) => {
       data.jumlah_foto ?? 1,
       data.pengunggah || "Admin Sekolah",
       data.status || "tayang",
+      data.tanggal || new Date().toISOString().slice(0, 10),
       userId || null,
     ]
   );
@@ -192,6 +206,7 @@ export const createGaleri = async (data, userId) => {
 // PUT: MENGUBAH DATA ALBUM
 // ==========================================
 export const updateGaleri = async (id, data) => {
+  await ensureTanggalColumn();
   const existing = await query(
     `SELECT id
      FROM galeri
@@ -215,8 +230,9 @@ export const updateGaleri = async (id, data) => {
          jumlah_foto = $5,
          pengunggah = $6,
          status = $7,
+         tanggal = COALESCE($8, tanggal),
          updated_at = NOW()
-     WHERE id::text = $8`,
+     WHERE id::text = $9`,
     [
       data.judul_foto,
       data.kategori || "Adiwiyata",
@@ -225,6 +241,7 @@ export const updateGaleri = async (id, data) => {
       data.jumlah_foto ?? 1,
       data.pengunggah || "Admin Sekolah",
       data.status || "tayang",
+      data.tanggal || null,
       String(id),
     ]
   );
