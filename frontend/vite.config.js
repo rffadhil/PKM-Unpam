@@ -13,8 +13,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': 'https://smaharapanjaya.sch.id',
-      '/uploads': 'https://smaharapanjaya.sch.id',
+      '/api': 'http://localhost:5000',
+      '/uploads': 'http://localhost:5000',
     },
   },
   test: {
