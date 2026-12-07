@@ -107,27 +107,51 @@ export default function Footer({ portal: portalProp = mockPengaturan }) {
         <div>
           <h3 style={footerHeadingStyle}>Navigasi Utama</h3>
 
-          <Link to="/" style={footerLinkStyle}>
+          <Link
+            to="/"
+            style={footerLinkStyle}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             Beranda
           </Link>
 
-          <Link to="/profil" style={footerLinkStyle}>
+          <Link
+            to="/profil"
+            style={footerLinkStyle}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             Profil Sekolah
           </Link>
 
-          <Link to="/berita" style={footerLinkStyle}>
+          <Link
+            to="/berita"
+            style={footerLinkStyle}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             Berita
           </Link>
 
-          <Link to="/agenda" style={footerLinkStyle}>
+          <Link
+            to="/agenda"
+            style={footerLinkStyle}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             Kalender Akademik
           </Link>
 
-          <Link to="/galeri" style={footerLinkStyle}>
+          <Link
+            to="/galeri"
+            style={footerLinkStyle}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             Galeri
           </Link>
 
-          <Link to="/kontak" style={footerLinkStyle}>
+          <Link
+            to="/kontak"
+            style={footerLinkStyle}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             Kontak
           </Link>
         </div>
@@ -191,6 +215,7 @@ export default function Footer({ portal: portalProp = mockPengaturan }) {
 
           <Link
             to="/kontak"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             style={{
               display: "inline-block",
               marginTop: "18px",
@@ -226,6 +251,7 @@ export default function Footer({ portal: portalProp = mockPengaturan }) {
 
         <Link
           to="/kontak"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           style={{
             color: "#e2eb24",
             textDecoration: "none",
